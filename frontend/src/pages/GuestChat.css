@@ -1,0 +1,276 @@
+/**
+ * 访客聊天页面样式
+ * @author 内师智能体系统 (￣▽￣)ﾉ
+ */
+
+.guest-chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--osu-dark);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.guest-chat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at 20% 30%,
+    rgba(255, 102, 171, 0.08) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 消息区域 */
+.guest-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.guest-message-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.guest-message-row.user {
+  flex-direction: row-reverse;
+}
+
+.guest-message-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 20px;
+}
+
+.guest-message-avatar.user {
+  background: var(--gradient-primary);
+  color: white;
+}
+
+.guest-message-avatar.assistant {
+  background: var(--osu-dark-tertiary);
+  color: var(--osu-pink);
+  border: 2px solid var(--osu-pink);
+}
+
+.guest-message-bubble {
+  max-width: 70%;
+  position: relative;
+}
+
+/* 放大模式下消息气泡自适应大小 */
+.float-chat-container.fullscreen .guest-message-bubble {
+  max-width: 85%;
+}
+
+.guest-message-bubble.user {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.guest-message-bubble.user .message-content {
+  background: var(--gradient-primary);
+  color: white;
+  border-radius: 18px 18px 4px 18px;
+  padding: 12px 16px;
+  box-shadow: 0 2px 12px rgba(255, 102, 171, 0.3);
+}
+
+.guest-message-bubble.assistant .message-content {
+  background: var(--osu-dark-tertiary);
+  color: var(--text-primary);
+  border-radius: 18px 18px 18px 4px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+}
+
+.guest-message-bubble .message-content {
+  word-wrap: break-word;
+  line-height: 1.6;
+}
+
+.guest-message-bubble .message-content.loading {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Markdown样式 */
+.guest-message-bubble.assistant .message-content h1,
+.guest-message-bubble.assistant .message-content h2,
+.guest-message-bubble.assistant .message-content h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.guest-message-bubble.assistant .message-content h1 { font-size: 1.5em; }
+.guest-message-bubble.assistant .message-content h2 { font-size: 1.3em; }
+.guest-message-bubble.assistant .message-content h3 { font-size: 1.1em; }
+
+.guest-message-bubble.assistant .message-content ul,
+.guest-message-bubble.assistant .message-content ol {
+  padding-left: 20px;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+}
+
+.guest-message-bubble.assistant .message-content p {
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+}
+
+.guest-message-bubble.assistant .message-content strong {
+  font-weight: 600;
+  color: var(--osu-pink);
+}
+
+.guest-message-bubble.assistant .message-content code {
+  background: rgba(255, 102, 171, 0.1);
+  color: var(--osu-pink);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+.guest-message-bubble.assistant .message-content pre {
+  background: var(--osu-dark);
+  padding: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.guest-message-bubble.assistant .message-content pre code {
+  background: none;
+  padding: 0;
+}
+
+/* 输入区域 */
+.guest-input-area {
+  display: flex;
+  gap: 10px;
+  padding: 15px 20px;
+  background: var(--osu-dark-tertiary);
+  border-top: 1px solid var(--border-color);
+}
+
+.guest-input {
+  flex: 1;
+  border-radius: var(--radius-lg) !important;
+  resize: none;
+  background: var(--osu-dark);
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.guest-input:focus,
+.guest-input:hover {
+  border-color: var(--osu-pink) !important;
+  box-shadow: 0 0 0 2px rgba(255, 102, 171, 0.2) !important;
+}
+
+.guest-send-btn {
+  height: 32px;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-primary);
+  border: none;
+  padding: 0 20px;
+  font-weight: 500;
+  box-shadow: 0 2px 12px rgba(255, 102, 171, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guest-send-btn:hover {
+  background: var(--gradient-primary);
+  opacity: 0.9;
+}
+
+/* 底部提示 */
+.guest-footer-tip {
+  padding: 10px 20px;
+  background: var(--osu-dark-tertiary);
+  border-top: 1px solid var(--border-color);
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* 滚动条样式 */
+.guest-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.guest-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.guest-messages::-webkit-scrollbar-thumb {
+  background: var(--osu-pink);
+  border-radius: 3px;
+}
+
+.guest-messages::-webkit-scrollbar-thumb:hover {
+  background: var(--osu-pink);
+  opacity: 0.8;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+  .guest-messages {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .guest-message-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .guest-message-bubble {
+    max-width: 80%;
+    padding: 10px 14px;
+  }
+
+  .guest-message-bubble .message-content {
+    font-size: 13px;
+  }
+
+  .guest-input-area {
+    padding: 12px 15px;
+  }
+
+  .guest-send-btn {
+    padding: 0 15px;
+    font-size: 14px;
+  }
+
+  .guest-footer-tip {
+    font-size: 11px;
+    padding: 8px 15px;
+  }
+}

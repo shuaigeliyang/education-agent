@@ -1,0 +1,74 @@
+# ============================================
+# 教育系统智能体 - Git 忽略规则（2026-10 翻新版）
+# 原则：只跟踪源码与必要数据；产物、缓存、密钥一律排除
+# ============================================
+
+# ---- 密钥与环境配置 ----
+.env
+.env.local
+.env.*.local
+*.key
+secrets/
+
+# ---- 依赖 ----
+node_modules/
+**/node_modules/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+**/.venv/
+*.egg-info/
+
+# ---- 构建产物 ----
+dist/
+**/dist/
+build/
+
+# ---- 运行时数据（可再生成）----
+# RAG索引与向量缓存：运行构建脚本重建，不入库
+unified_index.json
+retrieval_index.json
+retrieval_index.json.old*
+embedding_cache.json
+python_embedding_cache.json
+python_embedding_client_cache.json
+python_embedding_cache_bge*
+python_embedding_client_cache_bge*
+*.tmp
+*.broken
+*.backup
+*.backup.*
+
+# ---- 日志 ----
+logs/
+**/logs/
+*.log
+
+# ---- 用户上传与导出（运行时目录）----
+uploads/
+exports/
+!**/uploads/.gitkeep
+!**/exports/.gitkeep
+
+# ---- 编辑器与系统 ----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 本地工具目录 ----
+.renovate/
+.playwright-mcp/
+.mimosa/
+
+# ---- 参考资料（体积大，不上传）----
+neishichat_reference/
+ngrok-*/
+
+# ---- 临时文件 ----
+*~
+"~$*"

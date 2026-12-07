@@ -1,0 +1,47 @@
+# ============================================
+# Docker 构建上下文排除清单
+# 避免将依赖、数据、归档送入构建上下文
+# ============================================
+
+# 版本控制与本地工具
+.git
+.gitignore
+.renovate
+.claude
+.spec-workflow
+.mimosa
+.playwright-mcp
+.vscode
+.idea
+
+# 依赖与构建产物（镜像内各自安装）
+**/node_modules
+**/dist
+**/.venv
+**/.venv_embedding
+**/__pycache__
+
+# 归档与文档
+docs
+.archive
+backups
+
+# 运行数据与日志（通过 volumes 挂载，不需要打进镜像）
+**/logs
+**/*.log
+**/uploads
+**/exports
+backend/python_embedding_cache.json
+backend/python_embedding_client_cache.json
+
+# 环境配置（通过 volumes 挂载 .env.production）
+**/.env
+**/.env.*
+!**/.env.example
+
+# 参考资料
+neishichat_reference
+
+# 系统文件
+Thumbs.db
+.DS_Store

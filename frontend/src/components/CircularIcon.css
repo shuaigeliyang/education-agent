@@ -1,0 +1,177 @@
+/**
+ * 圆形智能体图标样式 - osu!霓虹风格
+ * @author 哈雷酱大小姐 (￣▽￣)ﾉ
+ */
+
+.circular-icon {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 70px;
+  height: 70px;
+  z-index: 9999;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.circular-icon:hover {
+  transform: scale(1.1);
+}
+
+.circular-icon:hover .icon-tooltip {
+  opacity: 1;
+  transform: translateX(-10px);
+}
+
+/* 呼吸灯效果 - osu!霓虹粉 */
+.icon-pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF66AB 0%, #9B4DCA 100%);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 8px 32px rgba(255, 102, 171, 0.5), 0 0 20px rgba(255, 102, 171, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 8px 48px rgba(255, 102, 171, 0.8), 0 0 40px rgba(255, 102, 171, 0.5);
+    transform: scale(1.08);
+  }
+}
+
+/* 图标主体 - osu!霓虹粉 */
+.icon-body {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #FF66AB 0%, #9B4DCA 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 32px rgba(255, 102, 171, 0.5), 0 0 20px rgba(255, 102, 171, 0.3);
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  z-index: 1;
+}
+
+.icon-emoji {
+  font-size: 32px;
+  animation: bounce 2s infinite;
+  filter: drop-shadow(0 0 8px rgba(255, 102, 171, 0.5));
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* 消息提示角标 - osu!霓虹粉 */
+.icon-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: linear-gradient(135deg, #FF66AB 0%, #9B4DCA 100%);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  z-index: 2;
+  animation: shake 0.5s ease-in-out, glow 2s ease-in-out infinite;
+  box-shadow: 0 2px 12px rgba(255, 102, 171, 0.5);
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 2px 12px rgba(255, 102, 171, 0.5);
+  }
+  50% {
+    box-shadow: 0 2px 20px rgba(255, 102, 171, 0.8);
+  }
+}
+
+/* 提示文字 - osu!霓虹风格 */
+.icon-tooltip {
+  position: absolute;
+  right: 85px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, rgba(30, 30, 46, 0.95) 0%, rgba(37, 37, 56, 0.95) 100%);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+  border: 1px solid rgba(255, 102, 171, 0.3);
+  box-shadow: 0 4px 20px rgba(255, 102, 171, 0.3);
+}
+
+.icon-tooltip:after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 8px solid rgba(37, 37, 56, 0.95);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .circular-icon {
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+  }
+
+  .icon-body {
+    width: 50px;
+    height: 50px;
+  }
+
+  .icon-emoji {
+    font-size: 28px;
+  }
+
+  .icon-tooltip {
+    display: none;
+  }
+}
